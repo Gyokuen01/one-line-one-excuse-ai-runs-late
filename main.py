@@ -29,9 +29,14 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: the entry must be 1-140 characters, not only whitespace.
+    # Fail loudly instead of writing an entry the gate would refuse.
+    text = LINE.strip()
+    if not 1 <= len(text) <= 140:
+        raise ValueError(f"entry is {len(text)} characters, gate needs 1-140")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(text + "\n")
 
 
 if __name__ == "__main__":
